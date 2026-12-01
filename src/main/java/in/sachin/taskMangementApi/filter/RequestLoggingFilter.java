@@ -2,8 +2,10 @@ package in.sachin.taskMangementApi.filter;
 
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
-import java.io.IOException;
+import org.springframework.stereotype.Component;
 
+import java.io.IOException;
+@Component
 public class RequestLoggingFilter implements Filter {
 
     @Override

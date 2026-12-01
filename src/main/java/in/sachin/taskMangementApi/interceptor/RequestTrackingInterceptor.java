@@ -34,11 +34,11 @@ public class RequestTrackingInterceptor implements org.springframework.web.servl
                                 Object handler,
                                 Exception ex) {
 
-        long startTime=(long)request.getAttribute("StartTime");
+        long StartTIme=(long)request.getAttribute("StartTIme");
 
         long endTime=System.currentTimeMillis();
 
-        long executionDuration=endTime-startTime;
+        long executionDuration=endTime-StartTIme;
 
         System.out.println("Controller execution time: " + executionDuration + " ms");
 
