@@ -1,5 +1,6 @@
 package in.sachin.taskMangementApi.service;
 
+import in.sachin.taskMangementApi.annotation.TrackExecution;
 import in.sachin.taskMangementApi.dtos.TaskRequestDto;
 import in.sachin.taskMangementApi.dtos.TaskResponseDto;
 import in.sachin.taskMangementApi.entity.Task;
@@ -7,6 +8,7 @@ import in.sachin.taskMangementApi.mapper.TaskMapper;
 import in.sachin.taskMangementApi.respository.TaskRepository;
 import org.springframework.stereotype.Service;
 
+import java.nio.file.attribute.UserPrincipalNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -17,11 +19,13 @@ public class TaskService{
     private TaskRepository taskRepository;
     private TaskMapper taskMapper;
 
+
     public TaskService(TaskRepository taskRepository,TaskMapper taskMapper){
         this.taskRepository=taskRepository;
         this.taskMapper=taskMapper;
     }
 
+    @TrackExecution("Create_Task")
     public TaskResponseDto createTask(TaskRequestDto taskRequestDto){
         Task task=taskMapper.toEntity(taskRequestDto);
 
@@ -31,6 +35,29 @@ public class TaskService{
 
         return response;
     }
+    //-------------
+
+    public TaskResponseDto updateTask(Long id,TaskRequestDto taskRequestDto){
+        Optional<Task> task=taskRepository.findById(id);
+
+        if(task.isPresent()){
+            Task updateTask=task.get();
+
+            updateTask.setTitle(taskRequestDto.getTitle());
+            updateTask.setDescription(taskRequestDto.getDescription());
+            updateTask.setTaskStatusEnum(taskRequestDto.getTaskStatusEnum());
+            updateTask.setTaskPriorityEnum(taskRequestDto.getTaskPriorityEnum());
+
+            Task savedTask = taskRepository.save(updateTask);
+
+            return taskMapper.toResponse(savedTask);
+        }
+
+        throw new RuntimeException("Track Not Find With This Id"+id);
+
+    }
+
+    //-------------
 
     public List<TaskResponseDto> getAllTask(){
         List<Task> getAllSaveTask=taskRepository.findAll();

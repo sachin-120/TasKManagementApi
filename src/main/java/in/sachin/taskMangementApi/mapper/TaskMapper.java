@@ -4,7 +4,9 @@ package in.sachin.taskMangementApi.mapper;
 import in.sachin.taskMangementApi.dtos.TaskRequestDto;
 import in.sachin.taskMangementApi.dtos.TaskResponseDto;
 import in.sachin.taskMangementApi.entity.Task;
+import org.springframework.stereotype.Component;
 
+@Component
 public class TaskMapper{
 
     public Task toEntity(TaskRequestDto taskRequestDto){

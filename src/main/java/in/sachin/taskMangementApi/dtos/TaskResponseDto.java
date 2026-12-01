@@ -1,21 +1,32 @@
 package in.sachin.taskMangementApi.dtos;
 
-
 import in.sachin.taskMangementApi.entity.TaskPriorityEnum;
 import in.sachin.taskMangementApi.entity.TaskStatusEnum;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.LocalDateTime;
 
-public class TaskResponseDto{
+@Schema(description = "Response object containing task details")
+public class TaskResponseDto {
 
+    @Schema(
+            description = "Unique identifier of the task",
+            example = "1"
+    )
     private Long id;
+
+    @Schema(
+            description = "Title of the task",
+            example = "Complete Spring Boot Project"
+    )
     private String title;
-    private String description;
-    private TaskPriorityEnum taskPriorityEnum;
-    private TaskStatusEnum taskStatusEnum;
-    private LocalDateTime localDateTime;
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
     public Long getId() {
         return id;
@@ -31,14 +42,6 @@ public class TaskResponseDto{
 
     public void setTitle(String title) {
         this.title = title;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
     }
 
     public TaskPriorityEnum getTaskPriorityEnum() {
@@ -64,4 +67,30 @@ public class TaskResponseDto{
     public void setLocalDateTime(LocalDateTime localDateTime) {
         this.localDateTime = localDateTime;
     }
+
+    @Schema(
+            description = "Detailed description of the task",
+            example = "Implement CRUD operations using Spring Boot"
+    )
+    private String description;
+
+    @Schema(
+            description = "Priority level of the task",
+            example = "HIGH"
+    )
+    private TaskPriorityEnum taskPriorityEnum;
+
+    @Schema(
+            description = "Current status of the task",
+            example = "PENDING"
+    )
+    private TaskStatusEnum taskStatusEnum;
+
+    @Schema(
+            description = "Date and time when the task was created",
+            example = "2026-12-01T10:30:00"
+    )
+    private LocalDateTime localDateTime;
+
+    // Keep your existing constructors, getters and setters.
 }
