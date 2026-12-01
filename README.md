@@ -70,19 +70,19 @@ Major responsibilities include:
 
 ```mermaid
 flowchart LR
-    Client --> Filter["Servlet filter"]
-    Filter --> Interceptor["RequestTrackingInterceptor"]
-    Interceptor --> Controller["TaskController"]
-    Controller --> Service["TaskService"]
-    Service --> Mapper["TaskMapper"]
+    Client --> Filter[Servlet filter]
+    Filter --> Interceptor[RequestTrackingInterceptor]
+    Interceptor --> Controller[TaskController]
+    Controller --> Service[TaskService]
+    Service --> Mapper[TaskMapper]
     Mapper --> Service
-    Service --> Repository["TaskRepository"]
-    Repository --> JPA["Spring Data JPA / Hibernate"]
-    JPA --> MySQL[(MySQL)]
+    Service --> Repository[TaskRepository]
+    Repository --> JPA[Spring Data JPA and Hibernate]
+    JPA --> MySQL[MySQL]
 
-    Service -. "@TrackExecution(\"Create_Task\")" .-> Aspect["AuditAspect"]
-    Aspect --> AuditService["AuditService"]
-    AuditService --> AuditRepository["AuditLogRepository"]
+    Service -. Create task tracking .-> Aspect[AuditAspect]
+    Aspect --> AuditService[AuditService]
+    AuditService --> AuditRepository[AuditLogRepository]
     AuditRepository --> MySQL
 ```
 
