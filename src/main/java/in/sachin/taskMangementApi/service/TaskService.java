@@ -1,5 +1,6 @@
 package in.sachin.taskMangementApi.service;
 
+import in.sachin.taskMangementApi.annotation.TrackExecution;
 import in.sachin.taskMangementApi.dtos.TaskRequestDto;
 import in.sachin.taskMangementApi.dtos.TaskResponseDto;
 import in.sachin.taskMangementApi.entity.Task;
@@ -18,11 +19,13 @@ public class TaskService{
     private TaskRepository taskRepository;
     private TaskMapper taskMapper;
 
+
     public TaskService(TaskRepository taskRepository,TaskMapper taskMapper){
         this.taskRepository=taskRepository;
         this.taskMapper=taskMapper;
     }
 
+    @TrackExecution("Create_Task")
     public TaskResponseDto createTask(TaskRequestDto taskRequestDto){
         Task task=taskMapper.toEntity(taskRequestDto);
 
