@@ -37,4 +37,11 @@ public class TaskController {
         taskService.deleteTask(id);
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<TaskResponseDto> updateTask(@PathVariable long id,@Valid @RequestBody TaskRequestDto taskRequestDto){
+
+        return ResponseEntity.ok(taskService.updateTask(id,taskRequestDto));
+
+    }
+
 }
