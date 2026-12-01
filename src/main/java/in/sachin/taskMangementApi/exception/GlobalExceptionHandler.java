@@ -1,7 +1,7 @@
 package in.sachin.taskMangementApi.exception;
 
-public class RunTimeEXception{
+public class GlobalExceptionHandler {
 
-    
+
 
 }
