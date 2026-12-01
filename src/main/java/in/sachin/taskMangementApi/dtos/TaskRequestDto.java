@@ -4,12 +4,22 @@ import in.sachin.taskMangementApi.entity.TaskPriorityEnum;
 import in.sachin.taskMangementApi.entity.TaskStatusEnum;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 public class TaskRequestDto{
 
+    @NotBlank
     private String title;
+    @NotBlank
+    @Size(max=100,message="Title Cannot Excced 100 Character")
     private String description;
+    @NotNull(message = "Priority is required")
     private TaskPriorityEnum taskPriorityEnum;
+
+    @NotNull(message = "Task status is required")
     private TaskStatusEnum taskStatusEnum;
 
     public String getTitle() {

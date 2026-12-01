@@ -3,6 +3,7 @@ package in.sachin.taskMangementApi.controller;
 import in.sachin.taskMangementApi.dtos.TaskRequestDto;
 import in.sachin.taskMangementApi.dtos.TaskResponseDto;
 import in.sachin.taskMangementApi.service.TaskService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,11 +19,11 @@ public class TaskController {
     }
 
     @PostMapping
-    public ResponseEntity<TaskResponseDto> createTasks(@RequestBody TaskRequestDto taskRequestDto){
+    public ResponseEntity<TaskResponseDto> createTasks(@Valid @RequestBody TaskRequestDto taskRequestDto){
         return ResponseEntity.ok(taskService.createTask(taskRequestDto));
     }
     @GetMapping("/{id}")
-    public ResponseEntity<TaskResponseDto> getTaskById(@PathVariable  Long id){
+    public ResponseEntity<TaskResponseDto> getTaskById(@PathVariable Long id){
         return ResponseEntity.ok(taskService.getByTaskId(id));
     }
 
